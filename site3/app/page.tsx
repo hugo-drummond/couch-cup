@@ -530,7 +530,7 @@ function Ticker() {
   useEffect(() => {
     const updateCountdown = () => {
       const now = Date.now()
-      const target = Date.UTC(2026, 7, 27, 22, 0, 0)
+      const target = Date.UTC(2027, 0, 14, 22, 0, 0)
       const daysLeft = Math.max(0, Math.ceil((target - now) / 86400000))
       setCountdownText(`${daysLeft} days until the Battle Bus drops`)
     }
