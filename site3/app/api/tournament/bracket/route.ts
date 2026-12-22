@@ -70,7 +70,7 @@ export async function GET(request: Request) {
   if (!feed.length) return NextResponse.json(EMPTY)
 
   const feeders: (BracketPlayer | null)[] = feed.map((f) =>
-    f.w_psn || f.w_name ? { name: f.w_name, psn: f.w_psn } : null
+    f.w_psn || f.w_name ? { name: f.w_psn ? null : f.w_name, psn: f.w_psn } : null
   )
 
   return NextResponse.json({ tournamentName: t.name, rounds: project(feeders, latest + 1, n, r16) })

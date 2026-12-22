@@ -790,7 +790,7 @@ export default function Home() {
               <div>
                 <div className="rise flex items-center gap-2.5 mb-6">
                   <span className="live-dot" />
-                  <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)' }}>Season 2 — Fortnite Duos · Fri 28 Aug</span>
+                  <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)' }}>Season 2 — Fortnite Duos · Fri 15 Jan</span>
                 </div>
                 <h1 className="rise font-display" style={{
                   fontSize: 'clamp(46px, 7.5vw, 96px)',
@@ -839,7 +839,7 @@ export default function Home() {
                 }}>
                   <p className="text-[11px] font-bold uppercase tracking-[0.12em] mb-3" style={{ color: 'var(--accent)' }}>Season 2 — registration open</p>
                   <p className="font-display" style={{ fontSize: 'clamp(24px, 3vw, 32px)', fontWeight: 700, color: 'var(--ink)', marginBottom: 8, lineHeight: 1.1, letterSpacing: '-0.02em' }}>Get your duo in.</p>
-                  <p style={{ fontSize: 15, color: 'var(--ink-mid)', lineHeight: 1.6, marginBottom: 24 }}>Fortnite Duos, Friday 28 August. Free entry, R500 each for the winning duo. Register solo — bring a partner or we'll pair you.</p>
+                  <p style={{ fontSize: 15, color: 'var(--ink-mid)', lineHeight: 1.6, marginBottom: 24 }}>Fortnite Duos, Friday 15 January. Free entry, R500 each for the winning duo. Register solo — bring a partner or we'll pair you.</p>
                   <Typeform compact />
                 </div>
               </div>
@@ -873,7 +873,7 @@ export default function Home() {
                 Season 2 is open for registration.
               </h2>
               <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.85)', marginBottom: 28, lineHeight: 1.5 }}>
-                Fortnite Duos drops Friday 28 August. Free entry, duos drawn at random. Get your name in.
+                Fortnite Duos drops Friday 15 January. Free entry, duos drawn at random. Get your name in.
               </p>
               <span className="inline-block font-semibold text-[15px] px-7 py-3.5 rounded-lg" style={{ background: '#fff', color: 'var(--accent)' }}>
                 Register for Season 2 →

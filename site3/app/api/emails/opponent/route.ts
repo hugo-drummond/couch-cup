@@ -47,7 +47,7 @@ function formatDeadline(iso: string) {
 
 export async function POST(req: NextRequest) {
   const secret = req.headers.get('x-internal-secret')
-  if (secret !== process.env.INTERNAL_API_SECRET) {
+  if (!process.env.INTERNAL_API_SECRET || secret !== process.env.INTERNAL_API_SECRET) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }
 

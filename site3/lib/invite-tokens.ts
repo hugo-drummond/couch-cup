@@ -19,7 +19,9 @@ interface InvitePayload {
 }
 
 function secret(): string {
-  return process.env.INTERNAL_API_SECRET ?? ''
+  const value = process.env.INTERNAL_API_SECRET
+  if (!value) throw new Error('INTERNAL_API_SECRET is not set')
+  return value
 }
 
 function b64url(input: Buffer | string): string {

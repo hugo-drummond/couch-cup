@@ -284,7 +284,7 @@ function EnterPage() {
                 <div className="flex items-center gap-2.5 mb-6">
                   <span className="live-dot" />
                   <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)' }}>
-                    Fortnite Duos · R50 entry · Fri 28 Aug
+                    Fortnite Duos · R50 entry · Fri 15 Jan
                   </span>
                 </div>
                 <h1 className="font-display" style={{ fontSize: 'clamp(46px, 7.5vw, 96px)', fontWeight: 700, color: 'var(--ink)', letterSpacing: '-0.03em', lineHeight: 0.95 }}>
@@ -319,7 +319,7 @@ function EnterPage() {
                     Lock in your duo.
                   </p>
                   <p style={{ fontSize: 15, color: 'var(--ink-mid)', lineHeight: 1.6, marginBottom: 24 }}>
-                    R50 entry, Fortnite Duos, Friday 28 August. Register solo, bring a partner, or we'll pair you.
+                    R50 entry, Fortnite Duos, Friday 15 January. Register solo, bring a partner, or we'll pair you.
                   </p>
                   <p style={{ fontSize: 12.5, color: 'var(--ink-light)', lineHeight: 1.5, marginBottom: 20 }}>
                     Payment instructions land in your inbox after signup.

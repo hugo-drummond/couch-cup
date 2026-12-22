@@ -76,10 +76,10 @@ async function logEmail(to: string, emailType: string, subject: string, bodyHtml
 }
 
 export async function sendWaitlistConfirmationEmail(to: string, firstName: string) {
-  const text = `Hi ${firstName},\n\nYou're registered for Couch Cup Season 2 (Fortnite Duos, Friday 28 August). Free entry, R500 each for the winning duo. If you named a partner, make sure they register too — otherwise we'll pair you at the draw.\n\nStay in the loop:\n- Discord: https://discord.gg/Kz4qrFUgKJ\n- Instagram: https://instagram.com/couchcup\n- TikTok: https://tiktok.com/@couchcup\n- YouTube: https://www.youtube.com/@couchcupp\n\nSee you on the field,\nThe Couch Cup Team\nhttps://couchcup.co.za`
+  const text = `Hi ${firstName},\n\nYou're registered for Couch Cup Season 2 (Fortnite Duos, Friday 15 January). Free entry, R500 each for the winning duo. If you named a partner, make sure they register too — otherwise we'll pair you at the draw.\n\nStay in the loop:\n- Discord: https://discord.gg/Kz4qrFUgKJ\n- Instagram: https://instagram.com/couchcup\n- TikTok: https://tiktok.com/@couchcup\n- YouTube: https://www.youtube.com/@couchcupp\n\nSee you on the field,\nThe Couch Cup Team\nhttps://couchcup.co.za`
   const html = `<div style="font-family:sans-serif;max-width:520px;margin:0 auto;color:#1a1a2e">
   <p>Hi ${firstName},</p>
-  <p>You're registered for Couch Cup Season 2 (Fortnite Duos, Friday 28 August). Free entry, R500 each for the winning duo.</p>
+  <p>You're registered for Couch Cup Season 2 (Fortnite Duos, Friday 15 January). Free entry, R500 each for the winning duo.</p>
   <p>If you named a partner, make sure they register too — otherwise we'll pair you at the draw.</p>
   <p>Stay in the loop:</p>
   <ul>
@@ -94,10 +94,10 @@ export async function sendWaitlistConfirmationEmail(to: string, firstName: strin
 }
 
 export async function sendPaidEntryConfirmationEmail(to: string, firstName: string) {
-  const text = `Hi ${firstName},\n\nYou're in for Couch Cup Season 2 (Fortnite Duos, Friday 28 August), R50 entry. Payment instructions land in your inbox shortly. If you named a partner, make sure they register too — otherwise we'll pair you at the draw.\n\nStay in the loop:\n- Discord: https://discord.gg/Kz4qrFUgKJ\n- Instagram: https://instagram.com/couchcup\n- TikTok: https://tiktok.com/@couchcup\n- YouTube: https://www.youtube.com/@couchcupp\n\nSee you on the field,\nThe Couch Cup Team\nhttps://couchcup.co.za`
+  const text = `Hi ${firstName},\n\nYou're in for Couch Cup Season 2 (Fortnite Duos, Friday 15 January), R50 entry. Payment instructions land in your inbox shortly. If you named a partner, make sure they register too — otherwise we'll pair you at the draw.\n\nStay in the loop:\n- Discord: https://discord.gg/Kz4qrFUgKJ\n- Instagram: https://instagram.com/couchcup\n- TikTok: https://tiktok.com/@couchcup\n- YouTube: https://www.youtube.com/@couchcupp\n\nSee you on the field,\nThe Couch Cup Team\nhttps://couchcup.co.za`
   const html = `<div style="font-family:sans-serif;max-width:520px;margin:0 auto;color:#1a1a2e">
   <p>Hi ${firstName},</p>
-  <p>You're in for Couch Cup Season 2 (Fortnite Duos, Friday 28 August), R50 entry.</p>
+  <p>You're in for Couch Cup Season 2 (Fortnite Duos, Friday 15 January), R50 entry.</p>
   <p>Payment instructions land in your inbox shortly. If you named a partner, make sure they register too — otherwise we'll pair you at the draw.</p>
   <p>Stay in the loop:</p>
   <ul>

@@ -5,10 +5,13 @@ const SUPA_TOKEN = process.env.SUPABASE_MANAGEMENT_TOKEN!
 const PROJECT_REF = 'rnoavvjxiozlyrulffal'
 
 async function sql(query: string, params: any[] = []) {
-  let q = query
-  params.forEach((p, i) => {
-    const val = p === null ? 'NULL' : `'${String(p).replace(/'/g, "''")}'`
-    q = q.replace(`$${i + 1}`, val)
+  // Substitute every placeholder in one pass, so text inside a value (e.g. a name
+  // containing "$2") can never be treated as a placeholder itself.
+  const q = query.replace(/\$(\d+)/g, (match, n) => {
+    const i = Number(n) - 1
+    if (i < 0 || i >= params.length) return match
+    const p = params[i]
+    return p === null ? 'NULL' : `'${String(p).replace(/'/g, "''")}'`
   })
   const res = await fetch(`https://api.supabase.com/v1/projects/${PROJECT_REF}/database/query`, {
     method: 'POST',

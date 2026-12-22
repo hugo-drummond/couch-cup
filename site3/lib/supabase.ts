@@ -5,10 +5,13 @@ export async function sql<T = Record<string, unknown>>(
   query: string,
   params: (string | number | boolean | null)[] = []
 ): Promise<T[]> {
-  let q = query
-  params.forEach((p, i) => {
-    const val = p === null ? 'NULL' : `'${String(p).replace(/'/g, "''")}'`
-    q = q.replace(new RegExp(`\\$${i + 1}(?!\\d)`, 'g'), () => val)
+  // Substitute every placeholder in one pass, so text inside a value (e.g. a name
+  // containing "$2") can never be treated as a placeholder itself.
+  const q = query.replace(/\$(\d+)/g, (match, n) => {
+    const i = Number(n) - 1
+    if (i < 0 || i >= params.length) return match
+    const p = params[i]
+    return p === null ? 'NULL' : `'${String(p).replace(/'/g, "''")}'`
   })
 
   const res = await fetch(SUPABASE_URL, {

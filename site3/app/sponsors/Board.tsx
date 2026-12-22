@@ -10,7 +10,7 @@ import { createSponsor, updateSponsor, moveSponsor, deleteSponsor } from './acti
 
 type Editing = { mode: 'new' } | { mode: 'edit'; sponsor: Sponsor } | null
 
-export default function Board({ initial }: { initial: Sponsor[] }) {
+export default function Board({ initial, accessKey }: { initial: Sponsor[]; accessKey: string }) {
   const [sponsors, setSponsors] = useState<Sponsor[]>(initial)
   const [editing, setEditing] = useState<Editing>(null)
   const [draggingId, setDraggingId] = useState<string | null>(null)
@@ -44,7 +44,7 @@ export default function Board({ initial }: { initial: Sponsor[] }) {
 
     // optimistic
     setSponsors((prev) => prev.map((s) => (s.id === id ? { ...s, stage } : s)))
-    const { error } = await moveSponsor(id, stage)
+    const { error } = await moveSponsor(accessKey, id, stage)
     if (error) {
       // revert
       setSponsors((prev) => prev.map((s) => (s.id === id ? { ...s, stage: current.stage } : s)))
@@ -54,11 +54,11 @@ export default function Board({ initial }: { initial: Sponsor[] }) {
 
   async function handleSave(input: SponsorInput): Promise<string | undefined> {
     if (editing?.mode === 'edit') {
-      const { data, error } = await updateSponsor(editing.sponsor.id, input)
+      const { data, error } = await updateSponsor(accessKey, editing.sponsor.id, input)
       if (error) return error
       if (data) setSponsors((prev) => prev.map((s) => (s.id === data.id ? data : s)))
     } else {
-      const { data, error } = await createSponsor(input)
+      const { data, error } = await createSponsor(accessKey, input)
       if (error) return error
       if (data) setSponsors((prev) => [...prev, data])
     }
@@ -69,7 +69,7 @@ export default function Board({ initial }: { initial: Sponsor[] }) {
     if (!confirm(`Delete ${s.company_name}? This cannot be undone.`)) return
     const prev = sponsors
     setSponsors((p) => p.filter((x) => x.id !== s.id))
-    const { error } = await deleteSponsor(s.id)
+    const { error } = await deleteSponsor(accessKey, s.id)
     if (error) {
       setSponsors(prev)
       alert(`Could not delete: ${error}`)

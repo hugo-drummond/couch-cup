@@ -11,6 +11,13 @@ const supabase = createClient(
   { auth: { persistSession: false } }
 )
 
+const ACCESS_KEY = process.env.DASHBOARD_KEY
+
+// Server actions are public endpoints, so each one checks the key itself.
+function authorised(key: string): boolean {
+  return !!ACCESS_KEY && key === ACCESS_KEY
+}
+
 // Normalise empty strings to null so the DB stays clean.
 function clean(input: SponsorInput): SponsorInput {
   const out = { ...input } as Record<string, unknown>
@@ -21,8 +28,10 @@ function clean(input: SponsorInput): SponsorInput {
 }
 
 export async function createSponsor(
+  key: string,
   input: SponsorInput
 ): Promise<{ data?: Sponsor; error?: string }> {
+  if (!authorised(key)) return { error: 'Unauthorized' }
   const payload = clean(input)
   if (!payload.company_name) return { error: 'Company name is required.' }
 
@@ -38,9 +47,11 @@ export async function createSponsor(
 }
 
 export async function updateSponsor(
+  key: string,
   id: string,
   input: SponsorInput
 ): Promise<{ data?: Sponsor; error?: string }> {
+  if (!authorised(key)) return { error: 'Unauthorized' }
   const payload = clean(input)
   if (!payload.company_name) return { error: 'Company name is required.' }
 
@@ -57,9 +68,11 @@ export async function updateSponsor(
 }
 
 export async function moveSponsor(
+  key: string,
   id: string,
   stage: Stage
 ): Promise<{ error?: string }> {
+  if (!authorised(key)) return { error: 'Unauthorized' }
   const { error } = await supabase
     .from('sponsors')
     .update({ stage, updated_at: new Date().toISOString() })
@@ -70,7 +83,8 @@ export async function moveSponsor(
   return {}
 }
 
-export async function deleteSponsor(id: string): Promise<{ error?: string }> {
+export async function deleteSponsor(key: string, id: string): Promise<{ error?: string }> {
+  if (!authorised(key)) return { error: 'Unauthorized' }
   const { error } = await supabase.from('sponsors').delete().eq('id', id)
   if (error) return { error: error.message }
   revalidatePath('/sponsors')

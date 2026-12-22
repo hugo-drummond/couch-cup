@@ -73,7 +73,7 @@ export default async function SponsorsPage({
       </div>
 
       <div className="mx-auto max-w-[1500px] p-6">
-        <Board initial={(data ?? []) as Sponsor[]} />
+        <Board accessKey={key} initial={(data ?? []) as Sponsor[]} />
       </div>
     </div>
   )

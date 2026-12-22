@@ -4,7 +4,7 @@ export const metadata = { title: "You're registered — Couch Cup" }
 
 export default function ThankYouPage() {
   return (
-    <PageLayout eyebrow="You're in" title="You're registered for Season 2." lead="We've added you to Season 2 (Fortnite Duos, Friday 28 August). A confirmation email should land in your inbox shortly.">
+    <PageLayout eyebrow="You're in" title="You're registered for Season 2." lead="We've added you to Season 2 (Fortnite Duos, Friday 15 January). A confirmation email should land in your inbox shortly.">
       <div className="content-body">
         <h2>What happens next</h2>
         <ul>

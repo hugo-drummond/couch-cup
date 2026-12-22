@@ -44,7 +44,7 @@ function TournamentCard({ t, compact }: { t: Tournament; compact?: boolean }) {
   if (t.prize) rows.push(['Prize', t.prize])
   if (t.entry) rows.push(['Entry', t.entry])
   if (!compact && t.format) rows.push(['Format', t.format])
-  if (isReg) rows.push(['Starts', 'Fri 28 Aug 2026'])
+  if (isReg) rows.push(['Starts', 'Fri 15 Jan 2027'])
   if (isPast && t.winner_psn) rows.push(['Winner', t.winner_psn])
   else if (isLive) rows.push(['Status', `${t.player_count || t.max_participants} players competing`])
   else if (isPast) {
