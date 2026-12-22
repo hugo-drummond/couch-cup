@@ -17,7 +17,8 @@ function isRateLimited(ip: string): boolean {
 }
 
 const SUPA_TOKEN = process.env.SUPABASE_MANAGEMENT_TOKEN!
-const PROJECT_REF = 'rnoavvjxiozlyrulffal'
+// Project ref comes from the Supabase URL, so moving database only means changing env vars.
+const PROJECT_REF = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').replace(/^https:\/\//, '').split('.')[0]
 const S2_TOURNAMENT_ID = '0832e79b-5e75-408d-af7e-ccb598df0d85'
 
 async function sql(query: string, params: any[] = []) {

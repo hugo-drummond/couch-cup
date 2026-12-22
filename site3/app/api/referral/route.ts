@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 
 const SUPA_TOKEN = process.env.SUPABASE_MANAGEMENT_TOKEN!
-const PROJECT_REF = 'rnoavvjxiozlyrulffal'
+// Project ref comes from the Supabase URL, so moving database only means changing env vars.
+const PROJECT_REF = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').replace(/^https:\/\//, '').split('.')[0]
 const REFERRAL_WHITELIST = ['Instagram', 'TikTok', 'Facebook', 'Friend', 'Other']
 
 async function sql(query: string, params: any[] = []) {
