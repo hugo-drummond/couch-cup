@@ -10,6 +10,28 @@ Season 1 (EA FC, 1v1, free entry) ran start to finish on this system and complet
 
 ---
 
+## See it in action
+
+Real pages and emails from the app, shown with made-up players and results.
+
+**1. Each player says when they're free.** They get a private link by email. No account, no password.
+
+<img src="docs/screenshots/availability.png" alt="Availability page where a player enters the times they can play" width="420">
+
+**2. If their times don't overlap, the system suggests the closest slot.** If neither player replies within 24 hours, it's confirmed automatically.
+
+<img src="docs/screenshots/proposal-email.png" alt="Email proposing a match time with confirm and decline buttons" width="420">
+
+**3. Both players get their match details.** The email covers who, when and what to do next, plus a link to submit the score (email shortened here).
+
+<img src="docs/screenshots/confirmation-email.png" alt="Match confirmation email showing opponent, time and instructions" width="420">
+
+**4. Winners move forward and the bracket updates.** A player who misses the deadline gives their opponent a walkover.
+
+<img src="docs/screenshots/bracket.png" alt="Tournament bracket showing results, a walkover and upcoming match times" width="860">
+
+---
+
 ## Why this is interesting
 
 The signup form is the boring part. The interesting part is everything that happens after the bracket is drawn.
