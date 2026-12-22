@@ -41,7 +41,7 @@ Running a knockout tournament for people scattered across a country, none of who
 So the system is built around deadlines that always resolve, rather than around the happy path:
 
 - **Availability negotiation** — both players submit time windows. If they overlap, the match schedules itself. If they don't, the system proposes the closest workable slot and asks both to confirm. If someone declines, it schedules inside the more-available player's window.
-- **Every window has an expiry, and every expiry has a defined outcome.** Miss the scheduling deadline and your opponent advances by walkover. Both miss it and the best-performing loser from the previous round is promoted into the slot instead. Miss the scoring deadline and whoever *did* report wins. Nobody reports and, again, a loser is promoted. The bracket never stalls waiting for a human.
+- **Every window has an expiry, and every expiry has a defined outcome.** Miss the scheduling deadline and your opponent advances by walkover. Both miss it and the best-performing loser from the previous round is promoted into the slot instead. Miss the scoring deadline and whoever *did* report wins. Nobody reports and, again, a loser is promoted. A missed deadline never leaves the bracket stuck.
 - **Disagreements are handled explicitly** — both players reporting the same draw triggers an automatic rematch with fresh tokens; both claiming victory flags an admin review rather than guessing.
 - **A single 15-minute heartbeat** drives all of it, holding a database lock so overlapping runs can't double-process a match.
 
@@ -120,9 +120,9 @@ If the bracket renders empty, check `SUPABASE_MANAGEMENT_TOKEN` first. A malform
 
 ## Status
 
-Season 1 finished 7 July 2026.
+Season 1 ran from start to finish on this system and ended on 7 July 2026. The job that moves the tournament forward is switched off between seasons and back on when matches begin.
 
-The `tournament-advance` pg_cron job is disabled between tournaments and re-enabled when matches begin — with it off, nothing advances. A known zero-width-window bug in `release-round-alerts.ts` is still outstanding.
+What I'd improve next is listed under [Known limitations](ARCHITECTURE.md#known-limitations).
 
 ---
 
